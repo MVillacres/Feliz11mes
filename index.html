@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz 11vo Mes</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Partículas flotantes animadas -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Mensaje de rotación para móviles en vertical -->
+    <div id="rotateMessage" class="rotate-message">
+        <div class="rotate-content">
+            <div class="phone-icon">📱</div>
+            <h2>Por favor, gira tu dispositivo</h2>
+            <p>Esta experiencia se ve mejor en horizontal</p>
+            <div class="rotate-arrow">↻</div>
+        </div>
+    </div>
+
+    <!-- Pantalla de inicio -->
+    <div id="startScreen" class="start-screen">
+        <button class="start-button" onclick="startExperience()">Empezar</button>
+    </div>
+
+    <!-- Contenido principal (oculto al inicio) -->
+    <div id="mainContent" class="main-content hidden">
+        <!-- Botón de música superior izquierda -->
+        <button id="musicButton" class="music-button" onclick="toggleMusic()">
+            <span id="musicIcon">🔊</span>
+        </button>
+
+        <!-- Rectángulo superior central -->
+        <div class="top-banner">
+            <img src="imagenes/logo.jpg" alt="Logo" class="logo-image">
+        </div>
+
+        <!-- Dos rectángulos superiores derecha -->
+        <div class="top-right-boxes">
+            <div class="resource-box">
+                <img src="imagenes/icono1.jpg" alt="Primogems" class="resource-icon">
+                <span class="resource-number">335</span>
+                <button class="add-button" onclick="showCustomAlert()">+</button>
+            </div>
+            <div class="resource-box">
+                <img src="imagenes/icono2.jpg" alt="Wishes" class="resource-icon">
+                <span class="resource-number">11</span>
+            </div>
+        </div>
+
+        <!-- Rectángulo principal grande en el centro -->
+        <div class="main-box">
+            <img src="imagenes/banner1.jpg" alt="Banner" class="banner-image">
+        </div>
+
+        <!-- Botón inferior derecha -->
+        <div class="wish-button" onclick="playWishVideo()">
+            <span class="wish-text">Pedir 11 meses</span>
+            <div class="wish-cost">
+                <img src="imagenes/icono2.jpg" alt="Wish" class="wish-icon">
+                <span class="wish-amount">× 11</span>
+            </div>
+        </div>
+
+        <!-- Modal personalizado estilo Genshin Impact -->
+        <div id="customAlert" class="modal-overlay">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2>Recarga de Protogemas</h2>
+                </div>
+                <div class="modal-content">
+                    <p>Se recargará el 14 de diciembre</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-button" onclick="closeCustomAlert()">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="backgroundMusic" loop volume="0.3">
+        <source src="imagenes/musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Sonido de felicitación -->
+    <audio id="congratsSound">
+        <source src="imagenes/sonido.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Video de deseos pantalla completa -->
+    <div id="videoOverlay" class="video-overlay hidden">
+        <video id="wishVideo" class="wish-video">
+            <source src="imagenes/video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Contenido después del video -->
+    <div id="afterVideo" class="after-video hidden">
+        <!-- Botón de música -->
+        <button id="musicButtonCard" class="music-button-card" onclick="toggleMusic()">
+            <span id="musicIconCard">🔊</span>
+        </button>
+
+        <!-- Botón cerrar -->
+        <button class="close-x-button" onclick="closeAfterVideo()">✕</button>
+
+        <!-- Carrusel de tarjetas -->
+        <div class="cards-container">
+            <button class="card-nav prev" onclick="prevCard()">‹</button>
+            
+            <div class="card-display">
+                <!-- Tarjeta 1: Mes 1 - Enero -->
+                <div class="card active" id="card1">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 1 - Enero 💖</h2>
+                        <p class="card-subtitle">Nuestro Primer Mes Juntos</p>
+                        <div class="card-image-container">
+                            <img src="imagenes/mes1.jpg" alt="Mes 1" class="month-image">
+                        </div>
+                        <div class="card-text">
+                            <p>Nuestra primera foto como pareja</p>
+                            <p>debebei decirme para ir a la espol de nuevo, mas que cada vez mi fisico e peor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Mes 2 - Febrero -->
+                <div class="card" id="card2">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 2 - Febrero 🌹</h2>
+                        <p class="card-subtitle">El Mes del Amor</p>
+                        <div class="card-text">
+                            <p>Hey nuestro primer San Valentín</p>
+                            <p>Espero poder pasar mas san valentines juntos</p>
+                            <p>Te dejo una foto durisima del mejor ship de los juegos</p>
+                        </div>
+                        <div class="card-image-container">
+                            <img src="imagenes/mes2.jpg" alt="Mes 2" class="month-image">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Mes 3 - Marzo -->
+                <div class="card" id="card3">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 3 - Marzo 🌸</h2>
+                        <p class="card-subtitle">Recuerdo</p>
+                        <div class="card-text">
+                            <p>Una foto donde estamos smeksuando brutalmente</p>
+                            <p>Que nuestro amor florezca diria Spinetta</p>
+                        <div class="card-image-container-horizontal">
+                            <img src="imagenes/mes3.jpg" alt="Mes 3" class="month-image">
+                        </div>
+                            <div class="flowers">🌸🌺🌼</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Mes 4 - Abril -->
+                <div class="card" id="card4">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 4 - Abril ☀️</h2>
+                        <p class="card-subtitle">¡Juguemos Tres en Raya!</p>
+                        <div class="card-text">
+                            <p>Tú eres ❤️ y yo soy ⭐</p>
+                            <div class="tic-tac-toe">
+                                <div class="game-status" id="gameStatus4">Tu turno ❤️</div>
+                                <div class="game-board" id="gameBoard4">
+                                    <button class="cell" onclick="makeMove(0, 4)"></button>
+                                    <button class="cell" onclick="makeMove(1, 4)"></button>
+                                    <button class="cell" onclick="makeMove(2, 4)"></button>
+                                    <button class="cell" onclick="makeMove(3, 4)"></button>
+                                    <button class="cell" onclick="makeMove(4, 4)"></button>
+                                    <button class="cell" onclick="makeMove(5, 4)"></button>
+                                    <button class="cell" onclick="makeMove(6, 4)"></button>
+                                    <button class="cell" onclick="makeMove(7, 4)"></button>
+                                    <button class="cell" onclick="makeMove(8, 4)"></button>
+                                </div>
+                                <button class="reset-game" onclick="resetGame(4)">Reiniciar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5: Mes 5 - Mayo -->
+                <div class="card" id="card5">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 5 - Mayo 🎮</h2>
+                        <p class="card-subtitle">Hall de los jueguitos que hemos jugado juntos</p>
+                        <div class="card-text">
+                            <p>¿Puedes ordenarlos del 1 al 18?</p>
+                            <div class="game-list-container">
+                                <div class="game-list" id="gameList5">
+                                    <div class="game-item" draggable="true" data-index="0">
+                                        <span class="game-number">1</span>
+                                        <span class="game-name">The Coffin Of Andy and LeyLey</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="1">
+                                        <span class="game-number">2</span>
+                                        <span class="game-name">Resident Evil 4</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="2">
+                                        <span class="game-number">3</span>
+                                        <span class="game-name">FF7 Crisis Core Reunion</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="3">
+                                        <span class="game-number">4</span>
+                                        <span class="game-name">Bioschock Infinite</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="4">
+                                        <span class="game-number">5</span>
+                                        <span class="game-name">Resident Evil 2</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="5">
+                                        <span class="game-number">6</span>
+                                        <span class="game-name">Beyond Two Souls</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="6">
+                                        <span class="game-number">7</span>
+                                        <span class="game-name">Resident Evil 3</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="7">
+                                        <span class="game-number">8</span>
+                                        <span class="game-name">FF7 Remake Integrade</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="8">
+                                        <span class="game-number">9</span>
+                                        <span class="game-name">Sekiro Shadows Die Twice</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="9">
+                                        <span class="game-number">10</span>
+                                        <span class="game-name">The Legend of Zelda Link's Awakening</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="10">
+                                        <span class="game-number">11</span>
+                                        <span class="game-name">Silent Hill 2</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="11">
+                                        <span class="game-number">12</span>
+                                        <span class="game-name">Shadow of the Colossus</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="12">
+                                        <span class="game-number">13</span>
+                                        <span class="game-name">God Of War 3</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="13">
+                                        <span class="game-number">14</span>
+                                        <span class="game-name">Catherine Full Body</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="14">
+                                        <span class="game-number">15</span>
+                                        <span class="game-name">FF7 Rebirth</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="15">
+                                        <span class="game-number">16</span>
+                                        <span class="game-name">Metal Gear Solid V Phantom Pain</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="16">
+                                        <span class="game-number">17</span>
+                                        <span class="game-name">Metal Gear Solid V Ground Zero</span>
+                                    </div>
+                                    <div class="game-item" draggable="true" data-index="17">
+                                        <span class="game-number">18</span>
+                                        <span class="game-name">Metal Gear Solid 3 Delta</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="hint-text">👆 Arrastra para reordenar</p>
+                            <button class="download-order-btn" onclick="downloadGameOrder()">📥 Descargar Mi Orden</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6: Mes 6 - Junio -->
+                <div class="card" id="card6">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 6 - Junio</h2>
+                        <p class="card-subtitle">¡Juego del Ahorcado!</p>
+                        <div class="card-text">
+                            <p>Adivina palabras especiales de nuestra relación</p>
+                            <div class="hangman-game">
+                                <div class="hangman-word" id="hangmanWord6"></div>
+                                <div class="hangman-lives" id="hangmanLives6">Vidas: ❤️❤️❤️❤️❤️❤️</div>
+                                <div class="hangman-keyboard" id="hangmanKeyboard6"></div>
+                                <div class="hangman-message" id="hangmanMessage6"></div>
+                                <button class="reset-game" onclick="resetHangman(6)">Nueva Palabra</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 7: Mes 7 - Julio -->
+                <div class="card" id="card7">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 7 - Julio ⭐</h2>
+                        <p class="card-subtitle">¡Juego de Memoria!</p>
+                        <div class="card-text">
+                            <p>Encuentra las parejas de nuestros recuerdos</p>
+                            <div class="memory-game">
+                                <div class="memory-stats">
+                                    <span id="memoryMoves7">Movimientos: 0</span>
+                                    <span id="memoryPairs7">Parejas: 0/8</span>
+                                </div>
+                                <div class="memory-board" id="memoryBoard7"></div>
+                                <button class="reset-game" onclick="resetMemory(7)">Reiniciar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Modal de victoria -->
+                    <div id="memoryVictory7" class="memory-victory-modal">
+                        <div class="memory-victory-content">
+                            <div class="victory-icon">🎉</div>
+                            <h2 class="victory-title">¡Felicidades!</h2>
+                            <p class="victory-message" id="victoryMessage7">Completaste el juego en 0 movimientos</p>
+                            <div class="victory-stars">⭐✨🌟✨⭐</div>
+                            <button class="victory-button" onclick="closeVictoryModal(7)">Continuar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 8: Mes 8 - Agosto -->
+                <div class="card" id="card8">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 8 - Agosto 🌊</h2>
+                        <p class="card-subtitle">Raspa para revelar tu mensaje</p>
+                        <div class="card-text">
+                            <p class="scratch-instruction">🖱️ Usa el cursor para raspar la tarjeta</p>
+                            <div class="scratch-card-container">
+                                <div class="scratch-card">
+                                    <canvas id="scratchCanvas8" class="scratch-canvas"></canvas>
+                                    <div class="scratch-message">
+                                        <h3>💖 Mensaje Especial 💖</h3>
+                                        <p>Cada día contigo es una aventura</p>
+                                        <p>Eres mi persona favorita</p>
+                                        <p>Mi compañera de juegos</p>
+                                        <p>Mi confidente</p>
+                                        <p>Mi amor</p>
+                                        <p class="scratch-heart">❤️</p>
+                                        <p class="scratch-footer">Te amo infinitamente</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="reset-game" onclick="resetScratch(8)">Reiniciar</button>
+                            <div id="scratchProgress8" class="scratch-progress">Raspado: 0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 9: Mes 9 - Septiembre -->
+                <div class="card" id="card9">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 9 - Septiembre 🍂</h2>
+                        <p class="card-subtitle">¿Cuánto me conoces?</p>
+                        <div class="card-text">
+                            <div class="quiz-game">
+                                <div class="quiz-progress" id="quizProgress9">Pregunta <span id="currentQuestion9">1</span>/8</div>
+                                <div class="quiz-score" id="quizScore9">Puntuación: 0/8</div>
+                                <div class="quiz-container" id="quizContainer9">
+                                    <div class="quiz-question" id="quizQuestion9"></div>
+                                    <div class="quiz-options" id="quizOptions9"></div>
+                                </div>
+                                <div class="quiz-result" id="quizResult9" style="display: none;">
+                                    <h3 class="result-title" id="resultTitle9"></h3>
+                                    <p class="result-message" id="resultMessage9"></p>
+                                    <button class="reset-game" onclick="resetQuiz(9)">Jugar de nuevo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 10: Mes 10 - Octubre -->
+                <div class="card" id="card10">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 10 - Octubre 🎃</h2>
+                        <p class="card-subtitle">Un Poema Para Ti</p>
+                        <div class="poem-container">
+                            <p class="poem-line">Yo era un tipo sin horario</p>
+                            <p class="poem-line">Un prodigio en el arte de no calmar</p>
+                            <p class="poem-line">un reloj sin alarma y sin honorario</p>
+                            <p class="poem-line">Un apagado que le costaba el verbo amar</p>
+                            <p class="poem-line">No me importa si la noche se quede sin luna</p>
+                            <p class="poem-line">Y que el frio se me cuele en mis cimientos.</p>
+                            <p class="poem-line">Porque tu eres la prueba que quita mi culpa</p>
+                            <p class="poem-line">Asi que cambiemos los malos tiempos por buenos momentos.</p>
+                            <p class="poem-line">Me has hecho sentir, alguien decente,</p>
+                            <p class="poem-line">Una persona que con miedo acepta el pasado.</p>
+                            <p class="poem-line">Y aunque soy un cobarde, a tu lado valiente</p>
+                            <p class="poem-line">por eso espero que nunca me sueltes</p>
+                            <p class="poem-line">Si la ciudad se apaga, no me importa más.</p>
+                            <p class="poem-line">solo si me prometes no irte jamás</p>
+                            <p class="poem-line">porque contigo el ruido de la vida se calma</p>
+                            <p class="poem-line">así que juntémonos hasta el alma</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 11: Mes 11 - Noviembre -->
+                <div class="card" id="card11">
+                    <div class="card-content">
+                        <h2 class="card-title">Mes 11 - Noviembre 🙏</h2>
+                        <p class="card-subtitle">Agradecimiento</p>
+                        <div class="card-text">
+                            <p>Bueno, espero que te haya gustado este regalo por nuestros 11 meses.</p>
+                            <p>Mmm la verdad es que creo que nunca te he agradecido lo suficiente.</p>
+                            <p>Así que solo me queda decirte gracias.</p>
+                            <p>En verdad, gracias por estar siempre conmigo.</p>
+                            <p>Te amo mucho</p>
+                            <div class="big-heart">❤️</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 12: Próximamente -->
+                <div class="card" id="card12">
+                    <div class="card-content final-card golden-card">
+                        <h2 class="card-title golden-title">Mes 12 - Diciembre 🎄</h2>
+                        <p class="card-subtitle golden-subtitle">Próximamente...</p>
+                        <div class="final-image-container">
+                            <img src="imagenes/mes12.jpg" alt="Próximamente" class="final-image">
+                        </div>
+                        <div class="countdown-text">
+                            <p class="unlock-message">🔒 BLOQUEADO 🔒</p>
+                            <p class="unlock-date">Se desbloqueará el próximo mes</p>
+                            <p class="big-text golden-glow">✨ Mes 12 ✨</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="card-nav next" onclick="nextCard()">›</button>
+        </div>
+
+        <!-- Indicador de tarjeta -->
+        <div class="card-indicator">
+            <span id="currentCard">1</span> / 12
+        </div>
+    </div>
+
+    <script>
+        let isMusicPlaying = true;
+        let currentCardIndex = 0;
+        const totalCards = 12;
+
+        function startExperience() {
+            // Ocultar pantalla de inicio
+            document.getElementById('startScreen').style.display = 'none';
+            // Mostrar contenido principal
+            document.getElementById('mainContent').classList.remove('hidden');
+            // Reproducir música con volumen bajo
+            const music = document.getElementById('backgroundMusic');
+            music.volume = 0.3;
+            music.play();
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('backgroundMusic');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicIconCard = document.getElementById('musicIconCard');
+            
+            if (isMusicPlaying) {
+                music.pause();
+                if (musicIcon) musicIcon.textContent = '🔇';
+                if (musicIconCard) musicIconCard.textContent = '🔇';
+                isMusicPlaying = false;
+            } else {
+                music.play();
+                if (musicIcon) musicIcon.textContent = '🔊';
+                if (musicIconCard) musicIconCard.textContent = '🔊';
+                isMusicPlaying = true;
+            }
+        }
+
+        function nextCard() {
+            if (currentCardIndex < totalCards - 1) {
+                document.getElementById(`card${currentCardIndex + 1}`).classList.remove('active');
+                currentCardIndex++;
+                document.getElementById(`card${currentCardIndex + 1}`).classList.add('active');
+                document.getElementById('currentCard').textContent = currentCardIndex + 1;
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                document.getElementById(`card${currentCardIndex + 1}`).classList.remove('active');
+                currentCardIndex--;
+                document.getElementById(`card${currentCardIndex + 1}`).classList.add('active');
+                document.getElementById('currentCard').textContent = currentCardIndex + 1;
+            }
+        }
+
+        function closeAfterVideo() {
+            document.getElementById('afterVideo').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            // Reiniciar al card 1
+            currentCardIndex = 0;
+            for (let i = 1; i <= totalCards; i++) {
+                document.getElementById(`card${i}`).classList.remove('active');
+            }
+            document.getElementById('card1').classList.add('active');
+            document.getElementById('currentCard').textContent = '1';
+        }
+
+        function playWishVideo() {
+            const videoOverlay = document.getElementById('videoOverlay');
+            const video = document.getElementById('wishVideo');
+            
+            // Mostrar el video
+            videoOverlay.classList.remove('hidden');
+            
+            // Reproducir el video
+            video.play();
+            
+            // Cuando termine el video, mostrar el contenido siguiente
+            video.onended = function() {
+                videoOverlay.classList.add('hidden');
+                // Reiniciar a la primera tarjeta
+                currentCardIndex = 0;
+                for (let i = 1; i <= totalCards; i++) {
+                    document.getElementById(`card${i}`).classList.remove('active');
+                }
+                document.getElementById('card1').classList.add('active');
+                document.getElementById('currentCard').textContent = '1';
+                // Mostrar pantalla de tarjetas
+                document.getElementById('afterVideo').classList.remove('hidden');
+                // Reproducir sonido de felicitación
+                document.getElementById('congratsSound').play();
+            };
+        }
+
+        function closeAfterVideo() {
+            document.getElementById('afterVideo').classList.add('hidden');
+        }
+
+        // ATAJO TEMPORAL PARA DESARROLLO: Presiona 'D' para ir directo a las tarjetas
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'd' || e.key === 'D') {
+                document.getElementById('startScreen').style.display = 'none';
+                document.getElementById('mainContent').classList.add('hidden');
+                document.getElementById('videoOverlay').classList.add('hidden');
+                document.getElementById('afterVideo').classList.remove('hidden');
+                // Asegurar que empiece en tarjeta 1
+                currentCardIndex = 0;
+                for (let i = 1; i <= totalCards; i++) {
+                    document.getElementById(`card${i}`).classList.remove('active');
+                }
+                document.getElementById('card1').classList.add('active');
+                document.getElementById('currentCard').textContent = '1';
+            }
+        });
+
+        function showCustomAlert() {
+            document.getElementById('customAlert').style.display = 'flex';
+        }
+
+        function closeCustomAlert() {
+            document.getElementById('customAlert').style.display = 'none';
+        }
+
+        // Juego Tres en Raya
+        const games = {};
+
+        function initGame(gameId) {
+            games[gameId] = {
+                board: ['', '', '', '', '', '', '', '', ''],
+                currentPlayer: '❤️',
+                gameActive: true
+            };
+        }
+
+        function makeMove(cellIndex, gameId) {
+            if (!games[gameId]) initGame(gameId);
+            
+            const game = games[gameId];
+            const cells = document.querySelectorAll(`#gameBoard${gameId} .cell`);
+            
+            if (game.board[cellIndex] !== '' || !game.gameActive) return;
+            
+            game.board[cellIndex] = game.currentPlayer;
+            cells[cellIndex].textContent = game.currentPlayer;
+            cells[cellIndex].classList.add('taken');
+            
+            if (checkWinner(gameId)) {
+                document.getElementById(`gameStatus${gameId}`).textContent = `¡${game.currentPlayer} gana! 🎉`;
+                game.gameActive = false;
+                return;
+            }
+            
+            if (game.board.every(cell => cell !== '')) {
+                document.getElementById(`gameStatus${gameId}`).textContent = '¡Empate! 🤝';
+                game.gameActive = false;
+                return;
+            }
+            
+            game.currentPlayer = game.currentPlayer === '❤️' ? '⭐' : '❤️';
+            document.getElementById(`gameStatus${gameId}`).textContent = `Turno de ${game.currentPlayer}`;
+        }
+
+        function checkWinner(gameId) {
+            const game = games[gameId];
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // Filas
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columnas
+                [0, 4, 8], [2, 4, 6]              // Diagonales
+            ];
+            
+            return winPatterns.some(pattern => {
+                const [a, b, c] = pattern;
+                return game.board[a] && game.board[a] === game.board[b] && game.board[a] === game.board[c];
+            });
+        }
+
+        function resetGame(gameId) {
+            initGame(gameId);
+            const cells = document.querySelectorAll(`#gameBoard${gameId} .cell`);
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.classList.remove('taken');
+            });
+            document.getElementById(`gameStatus${gameId}`).textContent = 'Tu turno ❤️';
+        }
+
+        // Inicializar juego cuando se carga
+        initGame(4);
+
+        // Juego del Ahorcado
+        const hangmanGames = {};
+        const words5 = ['smeksus', 'seraphine', 'gunaisu', 'humberto', 'eustaquia', 'catorce'];
+        
+        function initHangman(gameId) {
+            const randomWord = words5[Math.floor(Math.random() * words5.length)];
+            hangmanGames[gameId] = {
+                word: randomWord.toLowerCase(),
+                guessedLetters: [],
+                wrongGuesses: 0,
+                maxWrongs: 6,
+                gameActive: true
+            };
+            updateHangmanDisplay(gameId);
+            createKeyboard(gameId);
+        }
+
+        function createKeyboard(gameId) {
+            const keyboard = document.getElementById(`hangmanKeyboard${gameId}`);
+            keyboard.innerHTML = '';
+            const letters = 'abcdefghijklmnopqrstuvwxyz';
+            
+            letters.split('').forEach(letter => {
+                const btn = document.createElement('button');
+                btn.className = 'letter-btn';
+                btn.textContent = letter.toUpperCase();
+                btn.onclick = () => guessLetter(letter, gameId);
+                keyboard.appendChild(btn);
+            });
+        }
+
+        function guessLetter(letter, gameId) {
+            const game = hangmanGames[gameId];
+            if (!game.gameActive || game.guessedLetters.includes(letter)) return;
+            
+            game.guessedLetters.push(letter);
+            
+            if (!game.word.includes(letter)) {
+                game.wrongGuesses++;
+            }
+            
+            updateHangmanDisplay(gameId);
+            checkHangmanEnd(gameId);
+            
+            // Deshabilitar botón
+            const buttons = document.querySelectorAll(`#hangmanKeyboard${gameId} .letter-btn`);
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase() === letter) {
+                    btn.disabled = true;
+                    btn.classList.add('used');
+                }
+            });
+        }
+
+        function updateHangmanDisplay(gameId) {
+            const game = hangmanGames[gameId];
+            const wordDisplay = document.getElementById(`hangmanWord${gameId}`);
+            const livesDisplay = document.getElementById(`hangmanLives${gameId}`);
+            
+            // Mostrar palabra con letras adivinadas
+            const displayWord = game.word.split('').map(letter => 
+                game.guessedLetters.includes(letter) ? letter.toUpperCase() : '_'
+            ).join(' ');
+            wordDisplay.textContent = displayWord;
+            
+            // Mostrar vidas
+            const hearts = '❤️'.repeat(game.maxWrongs - game.wrongGuesses) + '🖤'.repeat(game.wrongGuesses);
+            livesDisplay.textContent = `Vidas: ${hearts}`;
+        }
+
+        function checkHangmanEnd(gameId) {
+            const game = hangmanGames[gameId];
+            const messageEl = document.getElementById(`hangmanMessage${gameId}`);
+            
+            // Verificar si ganó
+            if (game.word.split('').every(letter => game.guessedLetters.includes(letter))) {
+                messageEl.textContent = `¡Ganaste! 🎉 La palabra era: ${game.word.toUpperCase()}`;
+                messageEl.className = 'hangman-message win';
+                game.gameActive = false;
+                disableAllButtons(gameId);
+            }
+            // Verificar si perdió
+            else if (game.wrongGuesses >= game.maxWrongs) {
+                messageEl.textContent = `¡Perdiste! 😢 La palabra era: ${game.word.toUpperCase()}`;
+                messageEl.className = 'hangman-message lose';
+                game.gameActive = false;
+                disableAllButtons(gameId);
+            }
+        }
+
+        function disableAllButtons(gameId) {
+            const buttons = document.querySelectorAll(`#hangmanKeyboard${gameId} .letter-btn`);
+            buttons.forEach(btn => btn.disabled = true);
+        }
+
+        function resetHangman(gameId) {
+            document.getElementById(`hangmanMessage${gameId}`).textContent = '';
+            document.getElementById(`hangmanMessage${gameId}`).className = 'hangman-message';
+            initHangman(gameId);
+        }
+
+        // Inicializar ahorcado
+        initHangman(6);
+
+        // Sistema de Drag and Drop para lista de juegos
+        let draggedElement = null;
+
+        function initGameList() {
+            const gameItems = document.querySelectorAll('.game-item');
+            
+            gameItems.forEach(item => {
+                item.addEventListener('dragstart', handleDragStart);
+                item.addEventListener('dragover', handleDragOver);
+                item.addEventListener('drop', handleDrop);
+                item.addEventListener('dragend', handleDragEnd);
+            });
+        }
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+
+            if (draggedElement !== this) {
+                const allItems = [...document.querySelectorAll('.game-item')];
+                const draggedIndex = allItems.indexOf(draggedElement);
+                const targetIndex = allItems.indexOf(this);
+
+                if (draggedIndex < targetIndex) {
+                    this.parentNode.insertBefore(draggedElement, this.nextSibling);
+                } else {
+                    this.parentNode.insertBefore(draggedElement, this);
+                }
+
+                updateGameNumbers();
+            }
+
+            return false;
+        }
+
+        function handleDragEnd(e) {
+            this.classList.remove('dragging');
+        }
+
+        function updateGameNumbers() {
+            const items = document.querySelectorAll('.game-item');
+            items.forEach((item, index) => {
+                item.querySelector('.game-number').textContent = index + 1;
+            });
+        }
+
+        // Inicializar drag and drop
+        initGameList();
+
+        // Función para descargar el orden de los juegos
+        function downloadGameOrder() {
+            const items = document.querySelectorAll('#gameList5 .game-item');
+            let orderText = '🎮 Mi Orden de Juegos Favoritos 🎮\n';
+            orderText += '================================\n\n';
+            
+            items.forEach((item, index) => {
+                const gameName = item.querySelector('.game-name').textContent;
+                orderText += `${index + 1}. ${gameName}\n`;
+            });
+            
+            orderText += '\n================================\n';
+            orderText += 'Creado el: ' + new Date().toLocaleDateString('es-ES');
+            
+            // Crear blob y descargar
+            const blob = new Blob([orderText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mi-orden-de-juegos.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            // Mostrar mensaje de confirmación
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✅ ¡Descargado!';
+            btn.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+            }, 2000);
+        }
+
+        // Juego de Memoria
+        const memoryGames = {};
+        const memoryImages = [
+            'JuegoMemoria/1 (1).jpg',
+            'JuegoMemoria/1 (7).jpg',
+            'JuegoMemoria/1 (8).jpg',
+            'JuegoMemoria/1 (9).jpg',
+            'JuegoMemoria/1 (10).jpg',
+            'JuegoMemoria/1 (11).jpg',
+            'JuegoMemoria/1 (12).jpg',
+            'JuegoMemoria/1 (13).jpg'
+        ];
+
+        function initMemory(gameId) {
+            memoryGames[gameId] = {
+                cards: [...memoryImages, ...memoryImages].sort(() => Math.random() - 0.5),
+                flippedCards: [],
+                matchedPairs: 0,
+                moves: 0,
+                canFlip: true
+            };
+            createMemoryBoard(gameId);
+            updateMemoryStats(gameId);
+        }
+
+        function createMemoryBoard(gameId) {
+            const board = document.getElementById(`memoryBoard${gameId}`);
+            board.innerHTML = '';
+            
+            memoryGames[gameId].cards.forEach((image, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.innerHTML = `
+                    <div class="memory-card-inner">
+                        <div class="memory-card-front">?</div>
+                        <div class="memory-card-back">
+                            <img src="${image}" alt="Memory">
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => flipMemoryCard(index, gameId));
+                board.appendChild(card);
+            });
+        }
+
+        function flipMemoryCard(index, gameId) {
+            const game = memoryGames[gameId];
+            if (!game.canFlip || game.flippedCards.includes(index) || game.flippedCards.length === 2) return;
+            
+            const cards = document.querySelectorAll(`#memoryBoard${gameId} .memory-card`);
+            const card = cards[index];
+            card.classList.add('flipped');
+            game.flippedCards.push(index);
+            
+            if (game.flippedCards.length === 2) {
+                game.moves++;
+                updateMemoryStats(gameId);
+                checkMemoryMatch(gameId);
+            }
+        }
+
+        function checkMemoryMatch(gameId) {
+            const game = memoryGames[gameId];
+            const [index1, index2] = game.flippedCards;
+            const cards = document.querySelectorAll(`#memoryBoard${gameId} .memory-card`);
+            
+            game.canFlip = false;
+            
+            setTimeout(() => {
+                if (game.cards[index1] === game.cards[index2]) {
+                    // Match!
+                    cards[index1].classList.add('matched');
+                    cards[index2].classList.add('matched');
+                    game.matchedPairs++;
+                    updateMemoryStats(gameId);
+                    
+                    if (game.matchedPairs === 8) {
+                        setTimeout(() => {
+                            showVictoryModal(gameId, game.moves);
+                        }, 500);
+                    }
+                } else {
+                    // No match
+                    cards[index1].classList.remove('flipped');
+                    cards[index2].classList.remove('flipped');
+                }
+                
+                game.flippedCards = [];
+                game.canFlip = true;
+            }, 800);
+        }
+
+        function updateMemoryStats(gameId) {
+            const game = memoryGames[gameId];
+            document.getElementById(`memoryMoves${gameId}`).textContent = `Movimientos: ${game.moves}`;
+            document.getElementById(`memoryPairs${gameId}`).textContent = `Parejas: ${game.matchedPairs}/8`;
+        }
+
+        function resetMemory(gameId) {
+            const cards = document.querySelectorAll(`#memoryBoard${gameId} .memory-card`);
+            cards.forEach(card => {
+                card.classList.remove('flipped', 'matched');
+            });
+            initMemory(gameId);
+        }
+
+        function showVictoryModal(gameId, moves) {
+            const modal = document.getElementById(`memoryVictory${gameId}`);
+            const message = document.getElementById(`victoryMessage${gameId}`);
+            message.textContent = `Completaste el juego en ${moves} movimientos 🎉`;
+            modal.style.display = 'flex';
+        }
+
+        function closeVictoryModal(gameId) {
+            const modal = document.getElementById(`memoryVictory${gameId}`);
+            modal.style.display = 'none';
+        }
+
+        // Inicializar juego de memoria
+        initMemory(7);
+
+        // Quiz del Mes 9
+        const quizData = {
+            9: {
+                questions: [
+                    {
+                        question: "¿Cuál es mi comida favorita?",
+                        options: ["Pizza", "Hamburguesa", "Sushi", "Pasta"],
+                        correct: 0
+                    },
+                    {
+                        question: "¿Qué prefiero?",
+                        options: ["Playa", "Montaña", "Ciudad", "Campo"],
+                        correct: 2
+                    },
+                    {
+                        question: "¿Cuál es mi color favorito?",
+                        options: ["Azul", "Rojo", "Verde", "Blanco"],
+                        correct: 3
+                    },
+                    {
+                        question: "¿Qué me gusta hacer en mi tiempo libre?",
+                        options: ["Leer", "Videojuegos", "Deportes", "Ver series"],
+                        correct: 1
+                    },
+                    {
+                        question: "¿Cuál es mi juego favorito?",
+                        options: ["Resident Evil", "Elden Ring", "Metal Gear", "Silent Hill"],
+                        correct: 1
+                    },
+                    {
+                        question: "¿Especie de mi mascota?",
+                        options: ["Naranja", "Gato", "Meon", "Gei"],
+                        correct: 0
+                    },
+                    {
+                        question: "¿Qué tipo de música prefiero?",
+                        options: ["Rock", "Pop", "Electrónica", "Indie"],
+                        correct: 0
+                    },
+                    {
+                        question: "¿A qué hora del día soy más productivo?",
+                        options: ["Mañana", "Tarde", "Noche", "Madrugada"],
+                        correct: 3
+                    }
+                ],
+                currentQuestion: 0,
+                score: 0
+            }
+        };
+
+        function initQuiz(gameId) {
+            const quiz = quizData[gameId];
+            quiz.currentQuestion = 0;
+            quiz.score = 0;
+            document.getElementById(`quizContainer${gameId}`).style.display = 'block';
+            document.getElementById(`quizResult${gameId}`).style.display = 'none';
+            updateQuizScore(gameId);
+            loadQuestion(gameId);
+        }
+
+        function loadQuestion(gameId) {
+            const quiz = quizData[gameId];
+            const q = quiz.questions[quiz.currentQuestion];
+            
+            document.getElementById(`currentQuestion${gameId}`).textContent = quiz.currentQuestion + 1;
+            document.getElementById(`quizQuestion${gameId}`).textContent = q.question;
+            
+            const optionsContainer = document.getElementById(`quizOptions${gameId}`);
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(gameId, index);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(gameId, selectedIndex) {
+            const quiz = quizData[gameId];
+            const q = quiz.questions[quiz.currentQuestion];
+            const buttons = document.querySelectorAll(`#quizOptions${gameId} .quiz-option`);
+            
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === q.correct) {
+                    btn.classList.add('correct');
+                } else if (index === selectedIndex) {
+                    btn.classList.add('wrong');
+                }
+            });
+            
+            if (selectedIndex === q.correct) {
+                quiz.score++;
+                updateQuizScore(gameId);
+            }
+            
+            setTimeout(() => {
+                quiz.currentQuestion++;
+                if (quiz.currentQuestion < quiz.questions.length) {
+                    loadQuestion(gameId);
+                } else {
+                    showQuizResult(gameId);
+                }
+            }, 1500);
+        }
+
+        function updateQuizScore(gameId) {
+            const quiz = quizData[gameId];
+            document.getElementById(`quizScore${gameId}`).textContent = `Puntuación: ${quiz.score}/${quiz.questions.length}`;
+        }
+
+        function showQuizResult(gameId) {
+            const quiz = quizData[gameId];
+            document.getElementById(`quizContainer${gameId}`).style.display = 'none';
+            document.getElementById(`quizResult${gameId}`).style.display = 'block';
+            
+            const percentage = (quiz.score / quiz.questions.length) * 100;
+            let title, message;
+            
+            if (percentage === 100) {
+                title = "¡Perfecto! 🎉";
+                message = "Me conoces a la perfección ❤️";
+            } else if (percentage >= 80) {
+                title = "¡Excelente! ⭐";
+                message = "Me conoces muy bien, sigue así 😊";
+            } else if (percentage >= 60) {
+                title = "¡Bien! 👍";
+                message = "Nos conocemos bastante bien";
+            } else {
+                title = "¡Puedes mejorar! 💪";
+                message = "Aún hay mucho por conocer de mí";
+            }
+            
+            document.getElementById(`resultTitle${gameId}`).textContent = title;
+            document.getElementById(`resultMessage${gameId}`).textContent = message;
+        }
+
+        function resetQuiz(gameId) {
+            initQuiz(gameId);
+        }
+
+        // Inicializar quiz
+        initQuiz(9);
+
+        // Juego de Tarjeta Raspable (Scratch Card)
+        const scratchGames = {};
+
+        function initScratch(gameId) {
+            const canvas = document.getElementById(`scratchCanvas${gameId}`);
+            const ctx = canvas.getContext('2d');
+            
+            // Configurar tamaño del canvas
+            canvas.width = 500;
+            canvas.height = 400;
+            
+            // Crear gradiente plateado para efecto de raspar
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#c0c0c0');
+            gradient.addColorStop(0.5, '#e8e8e8');
+            gradient.addColorStop(1, '#a8a8a8');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Añadir textura
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            for (let i = 0; i < 100; i++) {
+                ctx.fillRect(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height,
+                    2, 2
+                );
+            }
+            
+            // Añadir texto "RASCA AQUÍ"
+            ctx.fillStyle = 'rgba(80, 80, 80, 0.8)';
+            ctx.font = 'bold 40px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('RASCA AQUÍ', canvas.width / 2, canvas.height / 2 - 20);
+            ctx.font = 'bold 30px Arial';
+            ctx.fillText('✨🎁✨', canvas.width / 2, canvas.height / 2 + 30);
+            
+            scratchGames[gameId] = {
+                canvas: canvas,
+                ctx: ctx,
+                isScratching: false,
+                scratchedPixels: 0,
+                totalPixels: canvas.width * canvas.height
+            };
+            
+            // Event listeners
+            canvas.addEventListener('mousedown', (e) => startScratch(e, gameId));
+            canvas.addEventListener('mousemove', (e) => scratch(e, gameId));
+            canvas.addEventListener('mouseup', () => stopScratch(gameId));
+            canvas.addEventListener('mouseleave', () => stopScratch(gameId));
+            
+            // Touch events para móviles
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousedown', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousemove', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            canvas.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                const mouseEvent = new MouseEvent('mouseup', {});
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            updateScratchProgress(gameId);
+        }
+
+        function startScratch(e, gameId) {
+            scratchGames[gameId].isScratching = true;
+            scratch(e, gameId);
+        }
+
+        function scratch(e, gameId) {
+            const game = scratchGames[gameId];
+            if (!game.isScratching) return;
+            
+            const canvas = game.canvas;
+            const ctx = game.ctx;
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+            
+            // Borrar área circular donde se raspa
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 25, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Calcular porcentaje raspado
+            calculateScratchPercentage(gameId);
+        }
+
+        function stopScratch(gameId) {
+            scratchGames[gameId].isScratching = false;
+        }
+
+        function calculateScratchPercentage(gameId) {
+            const game = scratchGames[gameId];
+            const ctx = game.ctx;
+            const canvas = game.canvas;
+            
+            // Obtener datos de imagen
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            let scratchedPixels = 0;
+            
+            // Contar píxeles transparentes (raspados)
+            for (let i = 3; i < imageData.data.length; i += 4) {
+                if (imageData.data[i] === 0) {
+                    scratchedPixels++;
+                }
+            }
+            
+            const percentage = Math.floor((scratchedPixels / game.totalPixels) * 100);
+            updateScratchProgress(gameId, percentage);
+            
+            // Si se ha raspado más del 70%, revelar todo
+            if (percentage > 70 && canvas.style.opacity !== '0') {
+                revealAll(gameId);
+            }
+        }
+
+        function updateScratchProgress(gameId, percentage = 0) {
+            const progressEl = document.getElementById(`scratchProgress${gameId}`);
+            if (progressEl) {
+                progressEl.textContent = `Raspado: ${percentage}%`;
+                
+                // Cambiar color según progreso
+                if (percentage > 70) {
+                    progressEl.style.color = '#4CAF50';
+                    progressEl.style.fontWeight = 'bold';
+                } else if (percentage > 40) {
+                    progressEl.style.color = '#FFC107';
+                } else {
+                    progressEl.style.color = '#999';
+                }
+            }
+        }
+
+        function revealAll(gameId) {
+            const game = scratchGames[gameId];
+            const canvas = game.canvas;
+            
+            // Fade out del canvas
+            let opacity = 1;
+            const fadeInterval = setInterval(() => {
+                opacity -= 0.05;
+                canvas.style.opacity = opacity;
+                
+                if (opacity <= 0) {
+                    clearInterval(fadeInterval);
+                    canvas.style.display = 'none';
+                }
+            }, 30);
+        }
+
+        function resetScratch(gameId) {
+            const canvas = document.getElementById(`scratchCanvas${gameId}`);
+            canvas.style.display = 'block';
+            canvas.style.opacity = '1';
+            initScratch(gameId);
+        }
+
+        // Inicializar scratch card cuando se carga la página
+        setTimeout(() => initScratch(8), 500);
+
+        // SISTEMA DE DETECCIÓN Y OPTIMIZACIÓN PARA MÓVILES
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        function isLandscape() {
+            return window.innerWidth > window.innerHeight;
+        }
+
+        function optimizeForMobile() {
+            if (isMobileDevice()) {
+                document.body.classList.add('mobile-device');
+                
+                if (isLandscape()) {
+                    document.body.classList.add('mobile-landscape');
+                    document.body.classList.remove('mobile-portrait');
+                } else {
+                    document.body.classList.add('mobile-portrait');
+                    document.body.classList.remove('mobile-landscape');
+                }
+            } else {
+                document.body.classList.remove('mobile-device', 'mobile-landscape', 'mobile-portrait');
+            }
+        }
+
+        // Ejecutar al cargar y al cambiar orientación
+        optimizeForMobile();
+        window.addEventListener('resize', optimizeForMobile);
+        window.addEventListener('orientationchange', optimizeForMobile);
+
+        // Prevenir zoom en móviles al hacer doble tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
